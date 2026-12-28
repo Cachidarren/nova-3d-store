@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="NOVA — a concept design store with interactive 3D previews of lighting, furniture and objects." />
+  <meta name="theme-color" content="#f4f1ec" />
+  <title>NOVA · Design Store in 3D</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip to products</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="NOVA home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>NOVA<span class="brand-dot">.</span></span>
+    </a>
+
+    <label class="header-search">
+      <span class="sr-only">Search products</span>
+      <input id="headerSearch" type="search" placeholder="Search lighting, furniture…" autocomplete="off" />
+    </label>
+
+    <button id="cartButton" class="cart-button" type="button" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">
+      <span aria-hidden="true">Cart</span>
+      <span id="cartCount" class="cart-count" aria-label="0 items">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy hero-intro">
+        <p class="eyebrow">Concept design store · Live 3D</p>
+        <h1 id="heroTitle">Considered design,<br />in real 3D.</h1>
+        <p class="hero-text">
+          A curated edit of lighting, furniture and objects — brought to life with interactive 3D.
+          Turn the featured chair, switch its velvet, or open any piece to inspect every angle.
+        </p>
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage" aria-label="3D preview. Drag to rotate the product.">
+          <div id="stageFallback" class="stage-fallback" hidden>
+            <img class="fallback-art" alt="" />
+            <strong>3D preview unavailable</strong>
+            <span>The live 3D preview couldn't load, so here's a studio image instead.</span>
+          </div>
+          <div id="stageLoading" class="stage-loading">Loading 3D…</div>
+        </div>
+        <div class="stage-badge" id="stageBadge">Furniture · 360° preview</div>
+      </div>
+
+      <div class="hero-copy hero-buy">
+        <div class="featured-meta" aria-live="polite">
+          <p class="featured-name" id="featuredName">Sheen Velvet Accent Chair</p>
+          <p class="featured-price"><span id="featuredPrice">₦385,000</span> <s id="featuredOldPrice">₦465,000</s></p>
+          <p class="featured-desc" id="featuredDesc">A sculptural accent chair with a curved wood frame and plush velvet upholstery.</p>
+          <a id="featuredLink" class="text-link" href="product.html?id=sheen-velvet-accent-chair">Open full product page →</a>
+        </div>
+
+        <div class="colour-row" aria-label="Choose a finish">
+          <span>Finish</span>
+          <div id="colourSwatches" class="swatches"></div>
+          <span id="colourName" class="colour-name">Mango Velvet</span>
+        </div>
+
+        <div class="hero-actions">
+          <button id="addFeaturedButton" class="button primary" type="button">Add to cart</button>
+          <button id="rotateToggle" class="button ghost" type="button" aria-pressed="true">Auto-rotate on</button>
+        </div>
+        <p id="stageHint" class="hint">Drag the model to rotate · Pinch or scroll over it to zoom</p>
+      </div>
+    </section>
+
+    <section id="catalogue" class="catalogue" aria-labelledby="catalogueTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="catalogueTitle">The collection</h2>
+          <p>A curated selection of lighting, furniture and objects. Every piece can be turned, zoomed and inspected in 3D.</p>
+        </div>
+        <p id="resultCount" class="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <label class="toolbar-search">
+          <span class="sr-only">Search products</span>
+          <input id="searchInput" type="search" placeholder="Search pieces, brands…" autocomplete="off" />
+        </label>
+
+        <div id="categoryPills" class="pills" role="tablist" aria-label="Product categories"></div>
+
+        <label class="sort-label">
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <h3>No pieces match that search</h3>
+        <p>Try a different word, or clear the filters to browse the full collection.</p>
+        <button id="clearFiltersButton" class="button primary" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="perks" aria-label="Store highlights">
+      <article><strong>Real-time 3D</strong><span>Turn, tilt and zoom every piece before you decide.</span></article>
+      <article><strong>Curated selection</strong><span>Statement furniture, sculptural lighting and everyday icons.</span></article>
+      <article><strong>Open-source models</strong><span>Every 3D asset carries its maker's credit.</span></article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>NOVA.</strong> A concept design store with live 3D product previews.</p>
+    <p>3D models are open-source Khronos glTF sample assets, credited on each product page. Prices, stock and checkout are demonstration only.</p>
+  </footer>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="cartTitle">Your cart</h2>
+      <button id="closeCartButton" class="icon-button" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="cart-empty">
+      <strong>Your cart is empty</strong>
+      <p>Pieces you add will appear here.</p>
+    </div>
+    <div class="drawer-foot">
+      <div class="totals">
+        <span>Subtotal</span><strong id="cartSubtotal">₦0</strong>
+      </div>
+      <div class="totals muted"><span>Delivery</span><span>Free</span></div>
+      <button id="checkoutButton" class="button primary full" type="button" disabled>Checkout — demo only</button>
+      <p class="fine-print">Demo checkout: no payment is collected and no order is placed.</p>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
